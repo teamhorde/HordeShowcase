@@ -1,3 +1,5 @@
+import costumeData from '../data/costumes.json'
+
 export const ICON_BASE = `${import.meta.env.BASE_URL}images/Shiny%20Showcase/`
 
 // [field key on shiny record, badge label, icon filename or null if no icon exists]
@@ -12,6 +14,7 @@ export const BADGE_FLAGS = [
   ['Event', 'Event', 'event.png'],
   ['Secret Shiny', 'Secret', 'secretshiny.png'],
   ['Killed', 'Killed', 'killed.png'],
+  ['Costumed', 'Costumed', 'costumed.png'],
 ]
 
 export const TROPHIES = [
@@ -38,6 +41,19 @@ export const TAG_CLASS_BY_LABEL = {
   Mystery: 'tagMystery',
   Reaction: 'tagReaction',
   Killed: 'tagKilled',
+  Costumed: 'tagCostumed',
+}
+
+export function getCostumeSpriteUrl(pokemon) {
+  if (!pokemon) return null
+  const name = String(pokemon).trim().toLowerCase()
+  const entry = costumeData.find((costume) =>
+    String(costume.name).trim().toLowerCase() === name
+  )
+  if (!entry?.files?.front) return null
+
+  const shinyFront = entry.files.front.replace('-n-', '-s-')
+  return `${ICON_BASE.replace(/Shiny%20Showcase\/$/, 'Shiny%20Showcase/costumes/')}${shinyFront}-1.webp`
 }
 
 export function isTruthyFlag(value) {

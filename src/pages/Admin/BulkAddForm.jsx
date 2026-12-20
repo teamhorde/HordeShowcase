@@ -96,7 +96,7 @@ export default function BulkAddForm() {
       <p className={styles.hint}>
         One player per line: <code>Player: Pokemon (tag, tag), Pokemon (tag)</code>. Recognized tags: egg,
         alpha, ss (secret shiny), sold, safari, fossil, swarm, fishing, honey, event, fav, legendary,
-        reaction, mb (mysterious ball).
+        reaction, mb (mysterious ball), costumed.
       </p>
 
       <label className={styles.field}>

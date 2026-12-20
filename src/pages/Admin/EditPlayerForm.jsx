@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react'
 import { deletePlayer, deleteShiny, fetchShinyData, fetchPokemonNames, renamePlayer, reorderShinies, updateShiny } from '../../api/adminApi.js'
 import { FLAGS, buildFlagFields } from './flags.js'
-import { isTruthyFlag } from '../../lib/shinyMeta.js'
+import { getCostumeSpriteUrl, isTruthyFlag } from '../../lib/shinyMeta.js'
 import styles from './Admin.module.css'
 
 const EMPTY_FORM = { pokemon: '', nickname: '', dateCaught: '', encounterMethod: '', encounterCount: '', location: '', nature: '', ivs: '', reactionLink: '', flags: {} }
 const FORM_SLUGS = { gastrodon: 'gastrodon-west', basculin: 'basculin-red-striped' }
 
-function spriteUrl(pokemon) {
+function spriteUrl(pokemon, costumed = false) {
+  if (costumed) return getCostumeSpriteUrl(pokemon) || `${import.meta.env.BASE_URL}images/pokemon_gifs/${FORM_SLUGS[pokemon.trim().toLowerCase().replace(/\s+/g, '-')] || pokemon.trim().toLowerCase().replace(/\s+/g, '-')}.gif`
   const slug = pokemon.trim().toLowerCase().replace(/\s+/g, '-')
   return `${import.meta.env.BASE_URL}images/pokemon_gifs/${FORM_SLUGS[slug] || slug}.gif`
 }
@@ -196,7 +197,7 @@ export default function EditPlayerForm() {
       <h2 className={styles.cardTitle}>Edit Player</h2>
       <label className={styles.field}><span>Player</span><input list="edit-player-list" value={playerSearch} onChange={(event) => searchPlayer(event.target.value)} placeholder="Search players" /><datalist id="edit-player-list">{Object.keys(players).sort((a, b) => a.localeCompare(b)).map((name) => <option key={name} value={name} />)}</datalist></label>
       {player && <form className={styles.compactForm} onSubmit={handleRename}><label className={styles.field}><span>Player Name</span><input value={playerName} onChange={(event) => setPlayerName(event.target.value)} required /></label><div className={styles.formActions}><button type="submit" className={styles.submitButton} disabled={isSubmitting}>Save Player</button><button type="button" className={styles.deleteButton} onClick={handleDeletePlayer} disabled={isSubmitting}>Delete Player</button></div></form>}
-      {player && !shinyId && <div className={styles.shinyList}><h3 className={styles.listTitle}>Shinies</h3>{shinies.map(([id, shiny]) => <article key={id} draggable={!isSubmitting} className={`${styles.shinyRow} ${draggedId === id ? styles.shinyRowDragging : ''}`} onDragStart={() => setDraggedId(id)} onDragEnd={() => setDraggedId(null)} onDragOver={(event) => event.preventDefault()} onDrop={() => handleDrop(id)}><img className={`${styles.shinySprite} ${isTruthyFlag(shiny.Sold) || isTruthyFlag(shiny.Killed) ? styles.shinySpriteUnavailable : ''}`} src={spriteUrl(shiny.Pokemon)} alt="" /><span className={styles.shinyName}>{shiny.nickname || shiny.Pokemon}<small>{shiny.nickname && shiny.Pokemon} #{id}</small></span><div className={styles.shinyActions}><button type="button" className={styles.editButton} onClick={() => selectShiny(id)}>Edit</button><button type="button" className={styles.deleteButton} onClick={() => handleDelete(id)} disabled={isSubmitting}>Delete</button></div></article>)}</div>}
+      {player && !shinyId && <div className={styles.shinyList}><h3 className={styles.listTitle}>Shinies</h3>{shinies.map(([id, shiny]) => <article key={id} draggable={!isSubmitting} className={`${styles.shinyRow} ${draggedId === id ? styles.shinyRowDragging : ''}`} onDragStart={() => setDraggedId(id)} onDragEnd={() => setDraggedId(null)} onDragOver={(event) => event.preventDefault()} onDrop={() => handleDrop(id)}><img className={`${styles.shinySprite} ${isTruthyFlag(shiny.Sold) || isTruthyFlag(shiny.Killed) ? styles.shinySpriteUnavailable : ''}`} src={spriteUrl(shiny.Pokemon, isTruthyFlag(shiny.Costumed))} alt="" /><span className={styles.shinyName}>{shiny.nickname || shiny.Pokemon}<small>{shiny.nickname && shiny.Pokemon} #{id}</small></span><div className={styles.shinyActions}><button type="button" className={styles.editButton} onClick={() => selectShiny(id)}>Edit</button><button type="button" className={styles.deleteButton} onClick={() => handleDelete(id)} disabled={isSubmitting}>Delete</button></div></article>)}</div>}
       {shinyId && <form className={styles.editForm} onSubmit={handleSave}>
         <button type="button" className={styles.backButton} onClick={returnToList}>Back to List</button>
         <label className={styles.field}><span>Pokemon*</span><input list="edit-species-list" value={form.pokemon} onChange={(event) => updateField('pokemon', event.target.value)} required /><datalist id="edit-species-list">{species.map((name) => <option key={name} value={name} />)}</datalist></label>

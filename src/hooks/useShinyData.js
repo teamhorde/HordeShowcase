@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { fetchShinyData } from '../api/adminApi.js'
 import { readCache, writeCache } from '../lib/cache.js'
+import { getCostumeSpriteUrl, isTruthyFlag } from '../lib/shinyMeta.js'
 
 const FORM_SLUGS = {
   gastrodon: 'gastrodon-west',
@@ -19,9 +20,12 @@ function withSprites(players, base) {
     const shinies = {}
     for (const [key, shiny] of Object.entries(playerData.shinies || {})) {
       const norm = normalize(shiny.Pokemon)
+      const costumeSprite = isTruthyFlag(shiny.Costumed)
+        ? getCostumeSpriteUrl(shiny.Pokemon)
+        : null
       shinies[key] = {
         ...shiny,
-        sprite: `${base}images/pokemon_gifs/${norm}.gif`,
+        sprite: costumeSprite || `${base}images/pokemon_gifs/${norm}.gif`,
         displayName: toDisplayName(norm),
       }
     }

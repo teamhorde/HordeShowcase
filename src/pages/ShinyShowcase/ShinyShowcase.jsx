@@ -19,6 +19,7 @@ const SHINY_FILTERS = [
   { label: 'Secret Shiny', key: 'Secret Shiny' },
   { label: 'Event', key: 'Event' },
   { label: 'Killed', key: 'Killed' },
+  { label: 'Costumed', key: 'Costumed' },
 ]
 
 function isTruthyFlag(value) {

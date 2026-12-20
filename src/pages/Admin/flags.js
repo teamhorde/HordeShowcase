@@ -15,6 +15,7 @@ export const FLAGS = [
   ['Reaction', 'Reaction'],
   ['MysteriousBall', 'Mysterious Ball'],
   ['Killed', 'Killed'],
+  ['Costumed', 'Costumed'],
 ]
 
 // Shorthand tags accepted in the Bulk Add textarea, e.g. "Bulbasaur (egg, ss)".
@@ -43,6 +44,8 @@ const FLAG_ALIASES = {
   'mysterious ball': 'MysteriousBall',
   killed: 'Killed',
   kill: 'Killed',
+  costumed: 'Costumed',
+  costume: 'Costumed',
 }
 
 // Resolves a shorthand tag (case-insensitive) to its canonical flag key, or null if unrecognized.

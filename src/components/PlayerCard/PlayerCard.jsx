@@ -44,6 +44,7 @@ export default function PlayerCard({ player, data, rank, size = 'normal' }) {
           const icons = badges.filter(([, , icon]) => icon)
           const isAlpha = isTruthyFlag(shiny.Alpha)
           const isSecret = isTruthyFlag(shiny['Secret Shiny'])
+          const isCostumed = isTruthyFlag(shiny.Costumed)
           const isUnavailable = isTruthyFlag(shiny.Sold) || isTruthyFlag(shiny.Killed)
           const isActive = activeKey === key
           return (
@@ -59,7 +60,7 @@ export default function PlayerCard({ player, data, rank, size = 'normal' }) {
                   src={shiny.sprite}
                   alt={shiny.displayName}
                   loading="lazy"
-                  className={`${styles.sprite} ${isAlpha ? styles.spriteAlpha : ''} ${isUnavailable ? styles.spriteUnavailable : ''}`}
+                  className={`${styles.sprite} ${isAlpha ? styles.spriteAlpha : ''} ${isCostumed ? styles.spriteCostumed : ''} ${isUnavailable ? styles.spriteUnavailable : ''}`}
                   onError={() => setBrokenSprites((prev) => new Set(prev).add(key))}
                 />
               ) : (
